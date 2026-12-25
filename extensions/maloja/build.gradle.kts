@@ -4,6 +4,7 @@ extension {
 
 android {
     namespace = "app.enigma.extension"
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 26

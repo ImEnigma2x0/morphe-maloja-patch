@@ -2,12 +2,12 @@ package app.enigma.patches.music.maloja
 
 import app.enigma.patches.music.maloja.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 
 private const val EXTENSION_CLASS = "Lapp/enigma/extension/music/maloja/MalojaPatch;"
 
 @Suppress("unused")
-val malojaScrobblingPatch = bytecodePatch(
+val malojaScrobblingPatch = patch(
     name = "Maloja Scrobbling",
     description = "Adds Maloja as a scrobbling provider. Requires the official Morphe patches " +
             "to be applied as well, so the settings appear in the Scrobbling screen.",

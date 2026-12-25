@@ -4,7 +4,6 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.BytecodePatchContext
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
 private const val MUSIC_ACTIVITY_CLASS_TYPE = "Lcom/google/android/apps/youtube/music/activities/MusicActivity;"
@@ -47,7 +46,6 @@ internal object MediaSessionSetPlaybackStateFingerprint : Fingerprint(
  * The official Scrobbling and Lyrics patches hook the same instruction, and each
  * insertion shifts the index of the following ones, so the match is resolved again here.
  */
-context(_: BytecodePatchContext)
 internal fun Fingerprint.hookMediaSessionArgument(extensionMethod: String) {
     clearMatch()
 
