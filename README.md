@@ -1,23 +1,36 @@
-# 🎧 Enigma Maloja patch
+# 🧩 Enigma patches
 
-Adds [Maloja](https://github.com/krateng/maloja) as a scrobbling provider for YouTube Music, for use with Morphe —
-as an add-on to the official [Morphe patches](https://github.com/MorpheApp/morphe-patches).
+Add-on patches for use with Morphe, meant to be selected next to the sources you already use:
 
-## ❓ About
+- **YouTube Music — Maloja Scrobbling:** adds [Maloja](https://github.com/krateng/maloja) as a scrobbling
+  provider, next to the official [Morphe patches](https://github.com/MorpheApp/morphe-patches).
+- **Instagram — Video transcript:** copies the transcript of reels and video posts, or transcribes them on the
+  phone with Whisper. Made to work next to [Piko](https://github.com/crimera/piko).
 
-The official Morphe `Scrobbling` patch supports Last.fm and ListenBrainz. This patch source adds
-a `Maloja Scrobbling` patch that sends your listens to a self-hosted Maloja server through its
-ListenBrainz compatible API. The Maloja settings appear inside the Morphe **Scrobbling** screen,
-right after Last.fm.
+Add this source to Morphe: https://morphe.software/add-source?github=ImEnigma2x0/morphe-maloja-patch
 
-This is not a fork: keep using the official source and add this one next to it.
+## 📝 Instagram: Video transcript
+
+Open the **⋯** menu of a reel or of a video post and tap **Transcript**.
+
+- If Instagram has captions for the video, their text appears right away, ready to select or **Copy**.
+- **Transcribe with Whisper** transcribes the audio on the phone. The first time it asks which model to
+  download: *Base* (60 MB, more accurate) or *Tiny* (32 MB, faster). The model is kept for the next videos.
+- The audio never leaves the phone. The only external download is the model, from
+  [Hugging Face](https://huggingface.co/ggerganov/whisper.cpp), and its checksum is verified.
+- Only `arm64-v8a` is supported.
+
+## 🎧 YouTube Music: Maloja Scrobbling
+
+The official Morphe `Scrobbling` patch supports Last.fm and ListenBrainz. This patch sends your listens to a
+self-hosted Maloja server through its ListenBrainz compatible API. The Maloja settings appear inside the
+Morphe **Scrobbling** screen, right after Last.fm.
 
 ### How to use
 
-1. Add this source to Morphe: https://morphe.software/add-source?github=ImEnigma2x0/morphe-maloja-patch
-2. Patch YouTube Music with **both** sources selected. Keep the official patches you normally use
+1. Patch YouTube Music with **both** sources selected. Keep the official patches you normally use
    (at least `Settings`, which is applied automatically) and enable `Maloja Scrobbling` from this source.
-3. In the patched app open **Settings → Morphe → Scrobbling → Maloja**, enable it, set the
+2. In the patched app open **Settings → Morphe → Scrobbling → Maloja**, enable it, set the
    **Server URL** (for example `https://maloja.example.com`) and your Maloja **API key**, then tap
    **Verify connection**.
 
@@ -58,16 +71,18 @@ This is not a fork: keep using the official source and add this one next to it.
 
 ## 🛠️ Building locally
 
-Building needs a GitHub token with `read:packages` for the Morphe registry (`gpr.user` and
-`gpr.key` in `~/.gradle/gradle.properties`) and an Android SDK.
+Building needs JDK 21 and an Android SDK.
 
 - Run `./gradlew buildAndroid`
 - The built patches `.mpp` file is found in `patches/build/libs/patches-*.mpp`
 - Import it as a local source in Morphe Manager, or patch with
   [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) together with the official bundle.
 
-Releases are created by `release.yml` with semantic release: `feat:` and `fix:` commits on `main`
-create a release, and on `dev` a pre-release.
+The Whisper libraries are committed prebuilt. To rebuild them, get
+[whisper.cpp](https://github.com/ggml-org/whisper.cpp) v1.9.6 and run `native/build.sh` with `ANDROID_HOME`
+(NDK 28.2.13676358 and CMake 3.22.1) and `WHISPER_DIR` set.
+
+Releases are built locally: final releases from `main` and pre-releases from `dev`.
 
 ## 📜 License
 
