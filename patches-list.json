@@ -1,15 +1,12 @@
 {
-  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.0",
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "1.2.0-dev.1",
   "patches": [
     {
       "name": "Maloja Scrobbling",
       "description": "Adds Maloja as a scrobbling provider. Requires the official Morphe patches to be applied as well, so the settings appear in the Scrobbling screen.",
       "default": false,
       "category": null,
-      "dependencies": [
-        "ResourcePatch"
-      ],
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.youtube.music",
@@ -18,6 +15,7 @@
           "apkFileType": "APK_REQUIRED",
           "appIconColor": "#FF0000",
           "signatures": null,
+          "formFactor": "MOBILE",
           "targets": [
             {
               "version": "9.43.51",
@@ -59,6 +57,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Video transcript",
+      "description": "Adds a Transcript option to the menu of reels and video posts. It copies the Instagram captions when there are any, or transcribes the video on the device with Whisper.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.android",
+          "name": "Instagram",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FC483C",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "458.0.0.58.163",
+              "versionCodes": {
+                "ARM64_V8A": 386421780
+              },
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]

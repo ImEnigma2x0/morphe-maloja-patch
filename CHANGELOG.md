@@ -1,3 +1,9 @@
+## [1.2.0-dev.1](https://github.com/ImEnigma2x0/morphe-maloja-patch/compare/v1.1.0...v1.2.0-dev.1) (2026-12-25)
+
+### ✨ New Features
+
+* Add Video transcript patch for Instagram ([387ac2a](https://github.com/ImEnigma2x0/morphe-maloja-patch/commit/387ac2a1e9569ea0b929cfcfa9d2de3eb008b231))
+
 ## [1.1.0](https://github.com/ImEnigma2x0/morphe-maloja-patch/compare/v1.0.0...v1.1.0) (2026-11-05)
 
 ### ✨ New Features
